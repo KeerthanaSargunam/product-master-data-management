@@ -34,6 +34,7 @@ const pages = [
   "Activity log",
 ];
 const icons = [Boxes, ClipboardCheck, ShieldCheck, Factory, History];
+// Keep the existing storage key so an upgrade on the same origin preserves drafts.
 const key = "foundry-mdm-v1";
 async function request(body) {
   const r = await fetch(
@@ -221,7 +222,7 @@ function App() {
     <>
       <aside className={menu ? "show" : ""}>
         <strong>
-          <Layers3 /> Foundry
+          <Layers3 /> ValveFolio
         </strong>
         <small>WORKSPACE</small>
         {pages.map((v, i) => {
@@ -240,7 +241,7 @@ function App() {
         })}
         <div className="storage">
           <Database />
-          {REMOTE ? "PostgreSQL" : "Local demo"}
+          {REMOTE ? "PostgreSQL" : "Browser demo"}
           <br />
           {REMOTE ? "Connected catalog" : "Saved in this browser"}
         </div>
@@ -248,7 +249,7 @@ function App() {
       <main>
         <header>
           <button className="mobile" onClick={() => U(!menu)}>
-            <Menu /> Foundry
+            <Menu /> ValveFolio
           </button>
           Product master <ChevronRight /> <em>{pages[page]}</em>
           <span className="avatar">KS</span>

@@ -1,6 +1,10 @@
-# Foundry | Product master data management
+# ValveFolio | Product master data management
 
-An independent portfolio project exploring product classification, supplier onboarding and catalog approval for a fictional industrial distributor. Includes 16 synthetic records. Uses no Stibo software, client datasets or proprietary configurations.
+[Open the ValveFolio demo](https://valvefolio.cleverparakeet1024.chatgpt.site)
+
+An independent portfolio project exploring product classification, supplier onboarding and catalog approval for a fictional plumbing and industrial supply distributor. Includes 16 synthetic records. Uses no Stibo software, client datasets or proprietary configurations.
+
+The public demo saves edits in your browser. Use fictional records only. Other visitors cannot see your catalog changes.
 
 ## Try it
 

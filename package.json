@@ -1,7 +1,7 @@
 {
   "name": "product-master-data-management",
   "version": "1.0.0",
-  "description": "Foundry product master data workspace",
+  "description": "ValveFolio product master data workspace",
   "scripts": {
     "test": "node --test",
     "build": "node build.js",

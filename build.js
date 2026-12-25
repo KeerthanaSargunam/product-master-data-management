@@ -10,5 +10,5 @@ await build({
 });
 await writeFile(
   "dist/index.html",
-  '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Foundry · Product master data</title><link rel="stylesheet" href="./app.css"><div id="root"></div><script src="./app.js"></script></html>',
+  '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ValveFolio · Product master data</title><link rel="stylesheet" href="./app.css"><div id="root"></div><script src="./app.js"></script></html>',
 );
