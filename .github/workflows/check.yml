@@ -1,0 +1,19 @@
+name: Catalog checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: docker compose up -d --build
+        env:
+          DB_PASSWORD: localCiOnly123
+      - run: curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:3000/api/catalog | grep -q VLV-1048
