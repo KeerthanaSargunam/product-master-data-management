@@ -16,4 +16,15 @@ jobs:
       - run: docker compose up -d --build
         env:
           DB_PASSWORD: localCiOnly123
-      - run: curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:3000/api/catalog | grep -q VLV-1048
+      - name: Wait for the catalog and verify an approval
+        run: |
+          url=http://127.0.0.1:3000/api/catalog
+          curl --retry 15 --retry-all-errors --retry-delay 2 --max-time 5 -fsS "$url" -o /tmp/catalog.json
+          jq -e '.products[] | select(.sku == "FIT-1047" and .status == "In review")' /tmp/catalog.json
+          curl -fsS -H 'Content-Type: application/json' -d '{"version":0,"action":"Approve","sku":"FIT-1047"}' "$url" -o /dev/null
+          curl -fsS "$url" | jq -e '.products[] | select(.sku == "FIT-1047" and .status == "Approved")'
+      - name: Show service logs on failure
+        if: failure()
+        env:
+          DB_PASSWORD: localCiOnly123
+        run: docker compose logs app
